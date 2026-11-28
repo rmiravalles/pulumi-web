@@ -43,6 +43,8 @@ stack state and inventory are updated.
 
 ## Edit the site
 
+For a detailed walkthrough, see [Updating the site](docs/updating-the-site.md).
+
 Add a lowercase, hyphenated Markdown file to `content/`. Start it with a
 level-one heading (`# My concept`); the file name becomes the page URL and the
 heading becomes the homepage card title. Projects, programs, and stacks appear
