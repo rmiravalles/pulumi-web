@@ -1,2 +1,72 @@
-# pulumi-web
-A static web site hosted in Azure and powered by Pulumi
+# The Pulumi Journey
+
+A small, Markdown-powered learning site hosted on Azure Storage and managed by
+Pulumi. The infrastructure follows Pulumi's
+[`static-website-azure-python` template](https://github.com/pulumi/templates/tree/master/static-website-azure-python).
+
+## Getting started
+
+Install Python, the [Pulumi CLI](https://www.pulumi.com/docs/iac/download-install/),
+and the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
+Authenticate with `pulumi login` and `az login`, and select the intended Azure
+subscription with `az account set --subscription <subscription>`.
+
+```bash
+python3 -m venv venv
+venv/bin/python -m pip install -r requirements.txt
+pulumi stack init dev
+pulumi config set azure-native:location westeurope
+venv/bin/python site_builder.py
+pulumi preview
+```
+
+Review the preview before creating resources. Azure charges for storage,
+requests and bandwidth. For deployment and subsequent updates, run:
+
+```bash
+venv/bin/python deploy.py
+```
+
+The command runs two interactive Pulumi updates. The first builds the site and
+updates the infrastructure; after it succeeds, the script reads the stack
+state, writes a public summary of Azure resource types and counts, and runs a
+second update to publish that summary. Review and approve both previews.
+If either update is cancelled or fails, the command stops; rerun it to
+complete publication. Running `pulumi up` directly skips inventory publication.
+
+Get the website URL with `pulumi stack output originURL`. The site is public.
+Inventory contains only type tokens and counts, never resource names, IDs,
+outputs or configuration. It is a snapshot of Azure Native and Azure Classic
+custom resources in this stack's state, not a live Azure query. Changes made
+outside Pulumi or by another deployment workflow are not reflected until the
+stack state and inventory are updated.
+
+## Edit the site
+
+Add a lowercase, hyphenated Markdown file to `content/`. Start it with a
+level-one heading (`# My concept`); the file name becomes the page URL and the
+heading becomes the homepage card title. Projects, programs, and stacks appear
+first; additional entries follow alphabetically. Edit `assets/style.css` to
+change the design.
+
+For a local preview:
+
+```bash
+venv/bin/python site_builder.py
+venv/bin/python -m http.server --directory build/site 8000
+```
+
+Open <http://localhost:8000>. `build/site` is generated and should not be
+edited manually. Use `venv/bin/python -m unittest discover -s tests -v` to run
+the tests.
+
+## Extend or remove infrastructure
+
+Add future Pulumi resources in `__main__.py` or imported modules, then deploy
+through `deploy.py` so their types appear in the inventory. No database, CDN,
+or custom domain is provisioned by default. Review every preview, especially
+deletions or replacements, and use Pulumi secrets for sensitive values.
+
+To remove the resources, select the correct stack, review `pulumi destroy
+--preview-only`, and run `pulumi destroy` only when you are ready to delete
+them.

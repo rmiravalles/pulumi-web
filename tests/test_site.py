@@ -1,0 +1,82 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from site_builder import build_site
+
+
+class SiteBuildTests(unittest.TestCase):
+    def test_foundation_pages_are_in_learning_order(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            content = root / "content"
+            content.mkdir()
+            for name in ("stacks", "programs", "projects"):
+                (content / f"{name}.md").write_text(f"# {name.title()}\n", encoding="utf-8")
+            output = root / "site"
+            build_site(content, output)
+            home = (output / "index.html").read_text(encoding="utf-8")
+            self.assertLess(home.index('href="concepts/projects.html"'), home.index('href="concepts/programs.html"'))
+            self.assertLess(home.index('href="concepts/programs.html"'), home.index('href="concepts/stacks.html"'))
+
+    def test_rebuild_keeps_published_inventory(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            content = root / "content"
+            content.mkdir()
+            output = root / "site"
+            build_site(content, output)
+            snapshot = '{"available": true, "resources": []}'
+            (output / "inventory.json").write_text(snapshot, encoding="utf-8")
+            build_site(content, output)
+            self.assertEqual((output / "inventory.json").read_text(encoding="utf-8"), snapshot)
+
+    def test_build_renders_markdown_and_links_concept(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            content = root / "content"
+            content.mkdir()
+            (content / "projects.md").write_text(
+                "# Projects\n\nA **project** groups your program.\n", encoding="utf-8"
+            )
+            output = root / "site"
+            build_site(content, output)
+            page = (output / "concepts" / "projects.html").read_text(encoding="utf-8")
+            home = (output / "index.html").read_text(encoding="utf-8")
+            self.assertIn("<strong>project</strong>", page)
+            self.assertIn('href="concepts/projects.html"', home)
+
+    def test_rebuild_removes_deleted_entry(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            content = root / "content"
+            content.mkdir()
+            entry = content / "stacks.md"
+            entry.write_text("# Stacks\n\nText.\n", encoding="utf-8")
+            output = root / "site"
+            build_site(content, output)
+            entry.unlink()
+            build_site(content, output)
+            self.assertFalse((output / "concepts" / "stacks.html").exists())
+
+    def test_entry_without_title_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            content = root / "content"
+            content.mkdir()
+            (content / "invalid.md").write_text("No title\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "heading"):
+                build_site(content, root / "site")
+
+    def test_empty_heading_is_not_taken_from_the_following_line(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            content = root / "content"
+            content.mkdir()
+            (content / "invalid.md").write_text("#\nParagraph\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "heading"):
+                build_site(content, root / "site")
+
+
+if __name__ == "__main__":
+    unittest.main()

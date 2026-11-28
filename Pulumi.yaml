@@ -1,0 +1,6 @@
+name: pulumi-web
+description: A Pulumi learning journey hosted on Azure
+runtime:
+  name: python
+  options:
+    virtualenv: venv
