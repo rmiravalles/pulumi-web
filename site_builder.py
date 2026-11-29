@@ -31,8 +31,14 @@ def layout(title: str, body: str, prefix: str = "") -> str:
 
 def build_site(content: Path, output: Path) -> None:
     entries = []
-    foundations = {"projects": 0, "programs": 1, "stacks": 2}
-    for source in sorted(content.glob("*.md"), key=lambda file: (foundations.get(file.stem, 3), file.stem)):
+    page_order = {
+        "what-is-pulumi": 0,
+        "pulumi-vs-terraform": 1,
+        "projects": 2,
+        "programs": 3,
+        "stacks": 4,
+    }
+    for source in sorted(content.glob("*.md"), key=lambda file: (page_order.get(file.stem, 5), file.stem)):
         text = source.read_text(encoding="utf-8")
         match = re.match(r"^#[ \t]+(\S.*?)[ \t]*(?:\r?\n|$)", text)
         if not match:

@@ -6,16 +6,30 @@ from site_builder import build_site
 
 
 class SiteBuildTests(unittest.TestCase):
-    def test_foundation_pages_are_in_learning_order(self):
+    def test_concept_pages_are_in_learning_order(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             content = root / "content"
             content.mkdir()
-            for name in ("stacks", "programs", "projects"):
+            for name in (
+                "stacks",
+                "programs",
+                "projects",
+                "pulumi-vs-terraform",
+                "what-is-pulumi",
+            ):
                 (content / f"{name}.md").write_text(f"# {name.title()}\n", encoding="utf-8")
             output = root / "site"
             build_site(content, output)
             home = (output / "index.html").read_text(encoding="utf-8")
+            self.assertLess(
+                home.index('href="concepts/what-is-pulumi.html"'),
+                home.index('href="concepts/pulumi-vs-terraform.html"'),
+            )
+            self.assertLess(
+                home.index('href="concepts/pulumi-vs-terraform.html"'),
+                home.index('href="concepts/projects.html"'),
+            )
             self.assertLess(home.index('href="concepts/projects.html"'), home.index('href="concepts/programs.html"'))
             self.assertLess(home.index('href="concepts/programs.html"'), home.index('href="concepts/stacks.html"'))
 
