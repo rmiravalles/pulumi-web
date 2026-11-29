@@ -6,6 +6,11 @@ __pycache__/
 # C extensions
 *.so
 
+# Azure Functions build artifacts
+functions/bin/
+functions/obj/
+functions/extensions.csproj
+
 # Distribution / packaging
 .Python
 build/
