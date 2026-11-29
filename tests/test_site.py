@@ -46,6 +46,22 @@ class SiteBuildTests(unittest.TestCase):
             self.assertIn("<strong>project</strong>", page)
             self.assertIn('href="concepts/projects.html"', home)
 
+    def test_homepage_includes_about_section_and_contact_links(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            content = root / "content"
+            content.mkdir()
+            output = root / "site"
+            build_site(content, output)
+            home = (output / "index.html").read_text(encoding="utf-8")
+
+            self.assertIn('href="index.html#about">About</a>', home)
+            self.assertIn('id="about"', home)
+            self.assertIn('href="mailto:miravalles@gmail.com"', home)
+            self.assertIn('href="https://github.com/rmiravalles"', home)
+            self.assertIn('href="https://www.linkedin.com/in/rodrigomiravalles/"', home)
+            self.assertIn("site_builder.py", home)
+
     def test_rebuild_removes_deleted_entry(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

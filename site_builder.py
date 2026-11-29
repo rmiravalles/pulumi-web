@@ -22,7 +22,7 @@ def layout(title: str, body: str, prefix: str = "") -> str:
   <link rel="stylesheet" href="{prefix}style.css">
 </head>
 <body>
-  <header class="header wrap"><a class="brand" href="{prefix}index.html"><span class="brand-mark">✳</span> THE PULUMI JOURNEY</a><nav aria-label="Main navigation"><a href="{prefix}index.html#concepts">Concepts</a><a href="{prefix}index.html#infrastructure">Infrastructure</a></nav></header>
+  <header class="header wrap"><a class="brand" href="{prefix}index.html"><span class="brand-mark">✳</span> THE PULUMI JOURNEY</a><nav aria-label="Main navigation"><a href="{prefix}index.html#concepts">Concepts</a><a href="{prefix}index.html#infrastructure">Infrastructure</a><a href="{prefix}index.html#about">About</a></nav></header>
   <main>{body}</main>
   <footer class="footer wrap"><span>LEARNING IN PUBLIC, ONE STACK AT A TIME.</span><span>✳ BUILT &amp; MANAGED WITH PULUMI</span></footer>
 </body>
@@ -71,6 +71,10 @@ def build_site(content: Path, output: Path) -> None:
     <section class="section wrap" id="concepts"><div class="section-heading"><div><p class="eyebrow">01 / THE FIELD NOTES</p><h2>Start with the fundamentals.</h2></div><p>Clear ideas, practical foundations. More notes will follow as the journey continues.</p></div><div class="concept-grid">{cards}</div></section>
     <section class="section infrastructure wrap" id="infrastructure"><div class="section-heading"><div><p class="eyebrow">02 / BEHIND THE SITE</p><h2>Infrastructure, in the open.</h2></div><p>These Azure resource types are managed by this site’s Pulumi stack. Counts reflect the latest published stack snapshot.</p></div>
       <div class="inventory"><div class="inventory-heading"><span><span class="dot"></span> STACK INVENTORY</span><span>AZURE / MANAGED BY PULUMI</span></div><div id="resource-list" aria-live="polite">Loading the stack inventory…</div><p class="inventory-note">Resource types and counts only. No resource names or configuration are published.</p></div></section>
+    <section class="section about wrap" id="about"><div class="section-heading"><div><p class="eyebrow">03 / ABOUT THIS PROJECT</p><h2>Built to learn by doing.</h2></div><p>The Pulumi Journey is a hands-on learning project exploring infrastructure as code with Pulumi. It shares practical notes while the site itself is built and managed with Pulumi.</p></div>
+      <div class="about-grid"><article class="about-card"><h3>What’s inside</h3><p>Field notes on projects, programs, and stacks, plus a summary of the Azure resource types managed by this site’s Pulumi stack.</p></article>
+        <article class="about-card"><h3>How it’s structured</h3><p>Markdown pages in <code>content/</code> are turned into static HTML by <code>site_builder.py</code>. Styles and inventory display live in <code>assets/</code>; <code>__main__.py</code> defines the Azure infrastructure and <code>deploy.py</code> publishes it.</p></article></div>
+      <div class="about-contact"><div><p class="eyebrow">GET IN TOUCH</p><h3>Let’s connect.</h3></div><div class="contact-links"><a href="mailto:miravalles@gmail.com">Email <span>miravalles@gmail.com</span></a><a href="https://github.com/rmiravalles" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><a href="https://www.linkedin.com/in/rodrigomiravalles/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a></div></div></section>
     <script src="inventory.js" defer></script>"""
     (output / "index.html").write_text(layout("Home", body), encoding="utf-8")
     for slug, title, rendered in entries:
