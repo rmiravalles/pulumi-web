@@ -16,6 +16,8 @@ manages the Azure resources and the published website files.
 | `site_builder.py` | Generates the homepage, concept pages, and shared layout |
 | `__main__.py` | Defines the Azure infrastructure and uploads the site |
 | `deploy.py` | Builds the site and runs the two Pulumi updates |
+| `functions/` | Azure Functions HTTP and queue-triggered feedback handlers |
+| `deploy_functions.py` | Publishes the Function package after infrastructure deployment |
 | `build/site/` | Generated HTML and assets; do not edit these files directly |
 
 Run the commands below from the repository root. They use the project's
@@ -48,6 +50,15 @@ rather than running `pulumi stack init` again.
 
    Review and approve both Pulumi updates. More detail is in
    [Publishing to Azure](#publishing-to-azure).
+6. If the feedback Function code changed, publish it after the infrastructure
+   update:
+
+   ```bash
+   venv/bin/python deploy_functions.py
+   ```
+
+   This requires Azure Functions Core Tools and uses the selected stack's
+   `feedbackFunctionAppName` output.
 
 Changes remain local until you publish them. Changes to documents that are not
 part of the website, such as the README, do not require a deployment.
@@ -188,6 +199,25 @@ Run:
 ```bash
 venv/bin/python deploy.py
 ```
+
+To publish Function code after the infrastructure update, install Azure
+Functions Core Tools v4 and run:
+
+```bash
+venv/bin/python deploy_functions.py
+```
+
+The Function's HTTP trigger requires a Function key. The static site does not
+send submissions or contain that key while public abuse protection is
+undecided. Do not change the trigger to anonymous or expose a key in browser
+code; add a CAPTCHA or an Azure-managed rate-limiting layer first.
+
+For local development, copy `functions/local.settings.example.json` to
+`functions/local.settings.json`, replace the storage account placeholders with
+the values from the selected stack outputs, and authenticate with `az login`.
+The local identity needs data-plane access to the Function host storage account
+(blobs, queues, and tables) and the feedback table. The local settings file is
+ignored by Git.
 
 The script:
 

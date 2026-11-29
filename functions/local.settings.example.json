@@ -1,0 +1,10 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage__accountName": "replace-with-feedback-host-storage-account",
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "QueueConnection__queueServiceUri": "https://replace-with-feedback-host-storage-account.queue.core.windows.net",
+    "QUEUE_SERVICE_URI": "https://replace-with-feedback-host-storage-account.queue.core.windows.net",
+    "FEEDBACK_TABLE_SERVICE_URI": "https://replace-with-feedback-data-storage.table.core.windows.net"
+  }
+}

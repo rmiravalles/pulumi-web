@@ -6,6 +6,8 @@ import pulumi
 import pulumi_azure_native as azure_native
 import pulumi_synced_folder as synced_folder
 
+from feedback_infrastructure import FeedbackService
+
 resource_group = azure_native.resources.ResourceGroup("resource-group")
 
 account = azure_native.storage.StorageAccount(
@@ -33,8 +35,18 @@ synced_folder.AzureBlobFolder(
     container_name=website.container_name,
 )
 
+feedback_service = FeedbackService(
+    "feedback",
+    resource_group_name=resource_group.name,
+    location=resource_group.location,
+)
+
 pulumi.export("originURL", account.primary_endpoints.web)
 pulumi.export(
     "originHostname",
     account.primary_endpoints.web.apply(lambda endpoint: urlparse(endpoint).hostname),
 )
+pulumi.export("feedbackFunctionAppName", feedback_service.function_app_name)
+pulumi.export("feedbackHostStorageAccountName", feedback_service.host_storage_account_name)
+pulumi.export("feedbackQueueEndpoint", feedback_service.queue_endpoint)
+pulumi.export("feedbackTableEndpoint", feedback_service.table_endpoint)

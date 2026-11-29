@@ -8,6 +8,8 @@ Pulumi. The infrastructure follows Pulumi's
 
 Install Python, the [Pulumi CLI](https://www.pulumi.com/docs/iac/download-install/),
 and the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
+Publishing the feedback Function also requires
+[Azure Functions Core Tools](https://learn.microsoft.com/azure/azure-functions/functions-run-local).
 Authenticate with `pulumi login` and `az login`, and select the intended Azure
 subscription with `az account set --subscription <subscription>`.
 
@@ -33,6 +35,19 @@ state, writes a public summary of Azure resource types and counts, and runs a
 second update to publish that summary. Review and approve both previews.
 If either update is cancelled or fails, the command stops; rerun it to
 complete publication. Running `pulumi up` directly skips inventory publication.
+
+The feedback Function package is published separately after the infrastructure
+exists:
+
+```bash
+venv/bin/python deploy_functions.py
+```
+
+This uses the selected stack's `feedbackFunctionAppName` output and Azure
+Functions Core Tools. The HTTP trigger currently requires a Function key, and
+the public site does not include a submission form. Do not put a Function key
+in site assets; choose and configure an abuse-protection layer before enabling
+anonymous submissions.
 
 Get the website URL with `pulumi stack output originURL`. The site is public.
 Inventory contains only type tokens and counts, never resource names, IDs,
@@ -65,9 +80,13 @@ the tests.
 ## Extend or remove infrastructure
 
 Add future Pulumi resources in `__main__.py` or imported modules, then deploy
-through `deploy.py` so their types appear in the inventory. No database, CDN,
-or custom domain is provisioned by default. Review every preview, especially
-deletions or replacements, and use Pulumi secrets for sensitive values.
+through `deploy.py` so their types appear in the inventory. Feedback messages
+are written to a private Azure Table by a queue-triggered Function. The Function
+uses managed identity for queue and table access; Application Insights and its
+Log Analytics workspace collect runtime telemetry. Storage, Functions, and
+monitoring can incur Azure charges, including telemetry ingestion. Review every
+preview, especially deletions or replacements, and use Pulumi secrets for
+sensitive values.
 
 To remove the resources, select the correct stack, review `pulumi destroy
 --preview-only`, and run `pulumi destroy` only when you are ready to delete

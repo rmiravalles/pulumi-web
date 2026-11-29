@@ -158,6 +158,7 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+functions/local.settings.json
 
 # Conda environments
 conda-meta/
