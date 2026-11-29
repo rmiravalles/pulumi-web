@@ -69,6 +69,9 @@ class SiteBuildTests(unittest.TestCase):
             self.assertIn('name="email"', home)
             self.assertIn('class="feedback-field"', home)
             self.assertIn('class="contact-link"', home)
+            style = (output / "style.css").read_text(encoding="utf-8")
+            self.assertIn(".feedback-section{display:grid", style)
+            self.assertIn(".about-contact{display:grid", style)
             self.assertIn("site_builder.py", home)
 
     def test_rebuild_removes_deleted_entry(self):
