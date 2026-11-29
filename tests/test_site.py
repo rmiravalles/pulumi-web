@@ -60,6 +60,9 @@ class SiteBuildTests(unittest.TestCase):
             self.assertIn('href="mailto:miravalles@gmail.com"', home)
             self.assertIn('href="https://github.com/rmiravalles"', home)
             self.assertIn('href="https://www.linkedin.com/in/rodrigomiravalles/"', home)
+            self.assertIn('aria-label="GitHub profile, rmiravalles"', home)
+            self.assertIn('aria-label="LinkedIn profile, rodrigomiravalles"', home)
+            self.assertEqual(home.count('class="contact-icon"'), 2)
             self.assertIn("site_builder.py", home)
 
     def test_rebuild_removes_deleted_entry(self):
