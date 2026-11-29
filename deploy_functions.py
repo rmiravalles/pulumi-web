@@ -22,7 +22,7 @@ def main() -> None:
 
     print(f"Publishing feedback functions to {app_name}.", flush=True)
     subprocess.run(
-        ["func", "azure", "functionapp", "publish", app_name],
+        ["func", "azure", "functionapp", "publish", app_name, "--python"],
         check=True,
         cwd=ROOT / "functions",
     )

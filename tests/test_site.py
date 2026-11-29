@@ -63,6 +63,10 @@ class SiteBuildTests(unittest.TestCase):
             self.assertIn('aria-label="GitHub profile, rmiravalles"', home)
             self.assertIn('aria-label="LinkedIn profile, rodrigomiravalles"', home)
             self.assertEqual(home.count('class="contact-icon"'), 2)
+            self.assertEqual(home.count('class="contact-icon" width="20" height="20"'), 2)
+            self.assertIn('id="feedback-form"', home)
+            self.assertIn('name="message"', home)
+            self.assertIn('name="email"', home)
             self.assertIn("site_builder.py", home)
 
     def test_rebuild_removes_deleted_entry(self):

@@ -134,14 +134,11 @@ class FeedbackService(pulumi.ComponentResource):
                 ),
             ),
             site_config=azure_native.web.SiteConfigArgs(
+                cors=azure_native.web.CorsSettingsArgs(allowed_origins=["*"]),
                 app_settings=[
                     azure_native.web.NameValuePairArgs(
                         name="FUNCTIONS_EXTENSION_VERSION",
                         value="~4",
-                    ),
-                    azure_native.web.NameValuePairArgs(
-                        name="FUNCTIONS_WORKER_RUNTIME",
-                        value="python",
                     ),
                     azure_native.web.NameValuePairArgs(
                         name="AzureWebJobsStorage__accountName",

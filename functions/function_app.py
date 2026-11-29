@@ -1,4 +1,4 @@
-"""Azure Functions entry points for protected feedback submission and processing."""
+"""Azure Functions entry points for anonymous feedback submission and processing."""
 
 import json
 import logging
@@ -45,8 +45,8 @@ def _table_client() -> TableClient:
 
 @app.route(
     route="feedback",
-    methods=["POST"],
-    auth_level=func.AuthLevel.FUNCTION,
+    methods=["POST", "OPTIONS"],
+    auth_level=func.AuthLevel.ANONYMOUS,
 )
 def submit_feedback(request: func.HttpRequest) -> func.HttpResponse:
     body = request.get_body()

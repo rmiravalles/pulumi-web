@@ -31,7 +31,18 @@ def write_inventory(path: Path) -> None:
     state = json.loads(result.stdout)
     if not isinstance(state, dict):
         raise ValueError("Invalid Pulumi stack state")
-    inventory = {"available": True, "resources": summarize_resources(state)}
+    app_name_result = subprocess.run(
+        ["pulumi", "stack", "output", "feedbackFunctionAppName"],
+        check=True,
+        stdout=subprocess.PIPE,
+        text=True,
+    )
+    app_name = app_name_result.stdout.strip()
+    inventory = {
+        "available": True,
+        "resources": summarize_resources(state),
+        "feedbackEndpoint": f"https://{app_name}.azurewebsites.net/api/feedback" if app_name else None,
+    }
     path.write_text(json.dumps(inventory, indent=2) + "\n", encoding="utf-8")
 
 
