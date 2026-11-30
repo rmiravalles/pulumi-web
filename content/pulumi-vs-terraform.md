@@ -18,8 +18,7 @@ and HCL.
 | Automation | CLI, Pulumi Cloud Deployments, and the Automation API for driving Pulumi from another program | CLI and remote runs through HCP Terraform or Terraform Enterprise |
 
 Both tools have broad provider ecosystems and support plans before changes are
-applied. The right choice depends on your team's language preferences,
-existing workflows, and platform needs.
+applied.
 
 ## Where Pulumi is different
 
@@ -81,5 +80,4 @@ of resources. See
 
 See the official
 [Pulumi and Terraform comparison](https://www.pulumi.com/docs/iac/comparisons/terraform/)
-for a deeper feature comparison and adoption options, or start with
-[What Is Pulumi](what-is-pulumi.html).
+for a deeper feature comparison and adoption options, or start with [What Is Pulumi](what-is-pulumi.html).
