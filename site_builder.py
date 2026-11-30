@@ -19,6 +19,7 @@ def layout(title: str, body: str, prefix: str = "") -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11111d">
   <title>{html.escape(title)} | The Pulumi Journey</title>
+  <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
   <link rel="stylesheet" href="{prefix}style.css">
 </head>
 <body>
@@ -60,7 +61,7 @@ def build_site(content: Path, output: Path) -> None:
     (output / "inventory.json").write_text(
         previous_inventory or json.dumps({"available": False, "resources": []}) + "\n", encoding="utf-8"
     )
-    for asset in ("style.css", "inventory.js", "feedback.js"):
+    for asset in ("style.css", "inventory.js", "feedback.js", "favicon.svg"):
         shutil.copyfile(ROOT / "assets" / asset, output / asset)
 
     cards = "".join(
@@ -78,7 +79,7 @@ def build_site(content: Path, output: Path) -> None:
     <section class="section infrastructure wrap" id="infrastructure"><div class="section-heading"><div><p class="eyebrow">02 / BEHIND THE SITE</p><h2>Infrastructure, in the open.</h2></div><p>These Azure resource types are managed by this site’s Pulumi stack. Counts reflect the latest published stack snapshot.</p></div>
       <div class="inventory"><div class="inventory-heading"><span><span class="dot"></span> STACK INVENTORY</span><span>AZURE / MANAGED BY PULUMI</span></div><div id="resource-list" aria-live="polite">Loading the stack inventory…</div><p class="inventory-note">Resource types and counts only. No resource names or configuration are published.</p></div></section>
     <section class="section about wrap" id="about"><div class="section-heading"><div><p class="eyebrow">03 / ABOUT THIS PROJECT</p><h2>Built to learn by doing.</h2></div><p>The Pulumi Journey is a hands-on learning project exploring infrastructure as code with Pulumi. It shares practical notes while the site itself is built and managed with Pulumi.</p></div>
-      <div class="about-grid"><article class="about-card"><h3>What’s inside</h3><p>Field notes on projects, programs, and stacks, plus a summary of the Azure resource types managed by this site’s Pulumi stack.</p></article>
+      <div class="about-grid"><article class="about-card"><h3>What’s inside</h3><p>Field notes on Pulumi's concepts and principles, from basic to more advanced, plus a summary of the Azure resource types managed by this site’s Pulumi stack.</p></article>
         <article class="about-card"><h3>How it’s structured</h3><p>Markdown pages in <code>content/</code> are turned into static HTML by <code>site_builder.py</code>. Styles and inventory display live in <code>assets/</code>; <code>__main__.py</code> defines the Azure infrastructure and <code>deploy.py</code> publishes it.</p></article></div>
       <section class="feedback-section" aria-labelledby="feedback-heading"><div><p class="eyebrow">04 / COMMENTS</p><h3 id="feedback-heading">Leave a comment.</h3></div><form id="feedback-form"><div class="feedback-field"><label for="feedback-message">Comment</label><textarea id="feedback-message" name="message" rows="5" maxlength="4000" required placeholder="Share a thought or question..."></textarea></div><div class="feedback-field"><label for="feedback-email">Email <span>(optional)</span></label><input id="feedback-email" name="email" type="email" maxlength="254" placeholder="you@example.com"></div><button class="button feedback-submit" type="submit">Submit comment <span aria-hidden="true">↗</span></button><p id="feedback-status" role="status" aria-live="polite"></p></form></section>
       <div class="about-contact"><div><p class="eyebrow">GET IN TOUCH</p><h3>Let’s connect.</h3></div><div class="contact-links">

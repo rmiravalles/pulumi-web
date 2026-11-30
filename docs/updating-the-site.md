@@ -12,6 +12,7 @@ manages the Azure resources and the published website files.
 | --- | --- |
 | `content/` | Markdown source for concept pages |
 | `assets/style.css` | Colors, typography, spacing, and responsive styles |
+| `assets/favicon.svg` | Browser tab icon |
 | `assets/inventory.js` | Displays the published resource inventory |
 | `site_builder.py` | Generates the homepage, concept pages, and shared layout |
 | `__main__.py` | Defines the Azure infrastructure and uploads the site |
@@ -145,9 +146,9 @@ Concept pages are all generated in the same `concepts/` folder, so links from
 one concept to another can use the other page's filename, for example
 `[Projects](projects.html)`.
 
-The builder copies the stylesheet and inventory script only; adding an image
-to `content/` or `assets/` does not automatically publish it. Supporting
-images would require changing the build process.
+The builder copies the stylesheet, scripts, and favicon explicitly; adding
+another image to `content/` or `assets/` does not automatically publish it.
+Supporting additional images would require changing the build process.
 
 ## Renaming or removing an entry
 

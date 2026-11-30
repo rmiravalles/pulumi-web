@@ -6,6 +6,25 @@ from site_builder import build_site
 
 
 class SiteBuildTests(unittest.TestCase):
+    def test_favicon_is_available_from_all_generated_pages(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            content = root / "content"
+            content.mkdir()
+            (content / "projects.md").write_text("# Projects\n", encoding="utf-8")
+            output = root / "site"
+            build_site(content, output)
+
+            for name, href in (
+                ("index.html", "favicon.svg"),
+                ("error.html", "favicon.svg"),
+                ("concepts/projects.html", "../favicon.svg"),
+            ):
+                with self.subTest(page=name):
+                    page = (output / name).read_text(encoding="utf-8")
+                    self.assertIn(f'<link rel="icon" type="image/svg+xml" href="{href}">', page)
+                    self.assertTrue(((output / name).parent / href).is_file())
+
     def test_concept_pages_are_in_learning_order(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
