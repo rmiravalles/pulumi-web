@@ -38,6 +38,7 @@ def build_site(content: Path, output: Path) -> None:
         "projects": 2,
         "programs": 3,
         "stacks": 4,
+        "component-resources": 5,
     }
     for source in sorted(content.glob("*.md"), key=lambda file: (page_order.get(file.stem, 5), file.stem)):
         text = source.read_text(encoding="utf-8")

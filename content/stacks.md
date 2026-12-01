@@ -1,6 +1,6 @@
 # Stacks
 
-A Pulumi **stack** is an isolated, independently configurable instance of a project. You can run the same program in different stacks, such as development and production.
+A Pulumi **stack** is an isolated, independently configurable instance of a project. You can run the same program in different stacks, such as development and production. A project can have as many stacks as needed.
 
 > A project contains a program, and that program is deployed as one or more stacks
 
@@ -38,7 +38,16 @@ You can also select a stack to work with using:
 ```bash
 pulumi stack select dev
 ```
+
 All the subsequent Pulumi commands you run will operate on the selected stack until you switch to a different one.
+
+To view the details of the currently selected stack, use:
+
+```bash
+pulumi stack
+```
+
+This will display information about the currently selected stack, including its configuration and the resources it manages.
 
 You can also remove a stack when it is no longer needed using:
 

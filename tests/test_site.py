@@ -36,6 +36,7 @@ class SiteBuildTests(unittest.TestCase):
                 "projects",
                 "pulumi-vs-terraform",
                 "what-is-pulumi",
+                "component-resources",
             ):
                 (content / f"{name}.md").write_text(f"# {name.title()}\n", encoding="utf-8")
             output = root / "site"
@@ -51,6 +52,14 @@ class SiteBuildTests(unittest.TestCase):
             )
             self.assertLess(home.index('href="concepts/projects.html"'), home.index('href="concepts/programs.html"'))
             self.assertLess(home.index('href="concepts/programs.html"'), home.index('href="concepts/stacks.html"'))
+            self.assertLess(
+                home.index('href="concepts/stacks.html"'),
+                home.index('href="concepts/component-resources.html"'),
+            )
+            self.assertIn(
+                'href="concepts/component-resources.html"><span class="card-number">06 / CONCEPT</span>',
+                home,
+            )
 
     def test_rebuild_keeps_published_inventory(self):
         with tempfile.TemporaryDirectory() as temp:
