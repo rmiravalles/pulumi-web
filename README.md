@@ -31,8 +31,8 @@ venv/bin/python deploy.py
 
 The command runs two interactive Pulumi updates. The first builds the site and
 updates the infrastructure; after it succeeds, the script reads the stack
-state, writes a public summary of Azure resource types and counts, and runs a
-second update to publish that summary. Review and approve both previews.
+state, writes a public inventory snapshot, and runs a second update to publish
+that snapshot. Review and approve both previews.
 If either update is cancelled or fails, the command stops; rerun it to
 complete publication. Running `pulumi up` directly skips inventory publication.
 
@@ -50,9 +50,13 @@ in site assets; choose and configure an abuse-protection layer before enabling
 anonymous submissions.
 
 Get the website URL with `pulumi stack output originURL`. The site is public.
-Inventory contains only type tokens and counts, never resource names, IDs,
-outputs or configuration. It is a snapshot of Azure Native and Azure Classic
-custom resources in this stack's state, not a live Azure query. Changes made
+The public inventory includes the project and stack names, resource-group
+region, snapshot time, Azure resource types and counts, and the Azure children
+of the feedback component. It does not publish resource names, IDs, secrets,
+or arbitrary configuration. The feedback endpoint is also published for the
+comment form. The inventory is a snapshot of Azure Native and Azure Classic
+custom resources in this stack's state, not a live Azure query. It is generated
+after the first update, before the second update publishes it. Changes made
 outside Pulumi or by another deployment workflow are not reflected until the
 stack state and inventory are updated.
 
@@ -74,8 +78,8 @@ venv/bin/python -m http.server --directory build/site 8000
 ```
 
 Open <http://localhost:8000>. `build/site` is generated and should not be
-edited manually. Use `venv/bin/python -m unittest discover -s tests -v` to run
-the tests.
+edited manually. Use `venv/bin/python -m unittest discover -s tests -v` to run the Python tests.
+Run `node --test tests/test_inventory_ui.js` to test the inventory display.
 
 ## Extend or remove infrastructure
 

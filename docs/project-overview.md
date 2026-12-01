@@ -18,7 +18,7 @@ assets from `assets/`. The generated output goes in `build/site/`; it should
 not be edited directly.
 
 The homepage also loads a resource inventory and provides the feedback form.
-`inventory.js` reads `inventory.json` to display resource-type counts, while
+`inventory.js` reads `inventory.json` to display the stack snapshot, while
 `feedback.js` reads the feedback endpoint from that same file and submits
 comments to it.
 
@@ -70,8 +70,11 @@ managed together by the same stack; separating the component into a Python
 module organizes the code, not the deployment.
 
 `inventory.py` reads the selected stack's exported state and writes a public
-summary of Azure resource types and counts, along with the feedback endpoint.
-The browser displays that generated snapshot; it is not a live query to Azure.
+snapshot with the project and stack names, resource-group region, generation
+time, Azure resource types and counts, and the feedback component's Azure
+children. It also publishes the feedback endpoint for the form. It does not
+publish resource names, IDs, secrets, or arbitrary configuration. The browser
+displays that generated snapshot; it is not a live query to Azure.
 
 ## Deployment workflow
 
