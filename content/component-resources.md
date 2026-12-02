@@ -5,6 +5,10 @@ abstraction. Instead of repeating the same set of declarations throughout a
 program, you can give that group a name, accept the inputs it needs, and expose
 the outputs its callers care about.
 
+In the stack's resource tree, a component appears as a single node with its child resources nested beneath it. This helps visualize the logical structure of your infrastructure. You can see the structure for the feedback service used in this project if you go to the Inventory section of this website and look for the `FeedbackService` component.
+
+In Python, a component resource is implemented as a class that inherits from `pulumi.ComponentResource`. The class constructor creates the child resources and registers any outputs that should be exposed to the component's callers.
+
 ## Why use a component?
 
 - **Make infrastructure easier to understand.** A component gives a collection
@@ -20,10 +24,34 @@ the outputs its callers care about.
   resource settings in one place, helping its instances follow the same
   conventions.
 
-A component does not replace its children with a single cloud resource: Pulumi
-still manages each child resource individually. It is also not a separate
-program or stack. It organizes resources within the same Pulumi program and
-stack.
+> A component does not replace its children with a single cloud resource: Pulumi still manages each child resource individually. It is also not a separate program or stack. It organizes resources within the same Pulumi program and stack.
+
+## Local components and component packages
+
+“Local component” and “component package” describe how a component is shared,
+not different kinds of Pulumi resources. In either case, the component groups
+child resources under a `ComponentResource`.
+
+- **Local component:** Define the component in the Pulumi program or in another
+  module in the same project, then use the language's normal import mechanism.
+  It needs no separate Pulumi package installation, but callers use it from the
+  language it was written in. The `FeedbackService` below is a local Python
+  component.
+- **Language package:** You can also publish a component as a regular package
+  for its language, such as a Python package on PyPI. This makes it reusable
+  across projects, but by itself does not make it usable from other Pulumi
+  languages.
+- **Pulumi component package:** Package the component with a Pulumi schema and
+  plugin so programs in other Pulumi languages can consume it. Consumers can
+  use `pulumi package add`; Pulumi generates an SDK for their language. A
+  Pulumi package can include multiple components and other Pulumi package
+  elements, such as custom resources and functions.
+
+These are sharing and distribution choices: a local component can remain
+local, be published as a language package, or be turned into a Pulumi package
+if broader or cross-language reuse is needed. See the Pulumi documentation on
+[components](https://www.pulumi.com/docs/iac/concepts/components/) and
+[packages](https://www.pulumi.com/docs/iac/concepts/packages/).
 
 ## The feedback service in this project
 
