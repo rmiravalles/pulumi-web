@@ -106,6 +106,27 @@ class SiteBuildTests(unittest.TestCase):
             self.assertIn("<strong>project</strong>", page)
             self.assertIn('href="concepts/projects.html"', home)
 
+    def test_analytics_controls_and_script_are_available_on_each_page(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            content = root / "content"
+            content.mkdir()
+            (content / "projects.md").write_text("# Projects\n", encoding="utf-8")
+            output = root / "site"
+            build_site(content, output)
+
+            for name, prefix in (("index.html", ""), ("concepts/projects.html", "../")):
+                page = (output / name).read_text(encoding="utf-8")
+                with self.subTest(page=name):
+                    self.assertIn('id="analytics-consent"', page)
+                    self.assertIn('id="analytics-settings"', page)
+                    self.assertIn(f'src="{prefix}analytics.js"', page)
+                    self.assertIn(f'data-config-url="{prefix}inventory.json"', page)
+            self.assertTrue((output / "analytics.js").is_file())
+            home = (output / "index.html").read_text(encoding="utf-8")
+            for section in ("concepts", "infrastructure", "about"):
+                self.assertIn(f'data-analytics-section="{section}"', home)
+
     def test_homepage_includes_about_section_and_contact_links(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

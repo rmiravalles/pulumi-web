@@ -215,6 +215,7 @@ class FeedbackService(pulumi.ComponentResource):
         )
 
         self.function_app_name = function_app.name
+        self.analytics_connection_string = pulumi.Output.unsecret(application_insights.connection_string)
         self.host_storage_account_name = function_storage.name
         self.queue_endpoint = pulumi.Output.concat(
             "https://", function_storage.name, ".queue.core.windows.net"
@@ -223,6 +224,7 @@ class FeedbackService(pulumi.ComponentResource):
         self.register_outputs(
             {
                 "functionAppName": self.function_app_name,
+                "analyticsConnectionString": self.analytics_connection_string,
                 "hostStorageAccountName": self.host_storage_account_name,
                 "queueEndpoint": self.queue_endpoint,
                 "tableEndpoint": self.table_endpoint,

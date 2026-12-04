@@ -54,7 +54,9 @@ The public inventory includes the project and stack names, resource-group
 region, snapshot time, Azure resource types and counts, and the Azure children
 of the feedback component. It does not publish resource names, IDs, secrets,
 or arbitrary configuration. The feedback endpoint is also published for the
-comment form. The inventory is a snapshot of Azure Native and Azure Classic
+comment form, along with the Application Insights connection string used by
+the browser analytics SDK. This public identifier is not an authentication
+secret; it can be used to send telemetry to the resource. The inventory is a snapshot of Azure Native and Azure Classic
 custom resources in this stack's state, not a live Azure query. It is generated
 after the first update, before the second update publishes it. Changes made
 outside Pulumi or by another deployment workflow are not reflected until the
@@ -81,6 +83,39 @@ venv/bin/python -m http.server --directory build/site 8000
 Open <http://localhost:8000>. `build/site` is generated and should not be
 edited manually. Use `venv/bin/python -m unittest discover -s tests -v` to run the Python tests.
 Run `node --test tests/test_inventory_ui.js` to test the inventory display.
+
+### Visitor analytics
+
+Visitors may opt in to Application Insights page views and homepage section
+views. Analytics preferences can be changed in the footer. The browser SDK
+loads only after consent; it does not collect form contents, request
+dependencies, or exceptions. It has cookies and SDK storage disabled; the
+site stores the visitor's choice in local storage. Browser telemetry can be
+blocked by extensions and is not an exact visitor count. The SDK sends
+temporary browser and session identifiers; Azure also receives the visitor's
+network address.
+
+In the connected Log Analytics workspace, use these queries to inspect the
+last 30 days:
+
+```kusto
+AppPageViews
+| where TimeGenerated > ago(30d)
+| summarize Views = sum(ItemCount) by Name
+| order by Views desc
+```
+
+```kusto
+AppEvents
+| where TimeGenerated > ago(30d) and Name == "SectionViewed"
+| summarize Views = sum(ItemCount) by Section = tostring(Properties.section)
+| order by Views desc
+```
+
+This sends telemetry to Azure and may incur ingestion charges. The Application
+Insights connection string is public and does not authenticate submissions;
+monitor ingestion and cost for misuse. See [Application Insights connection
+strings](https://learn.microsoft.com/en-us/azure/azure-monitor/app/connection-strings).
 
 ## Extend or remove infrastructure
 

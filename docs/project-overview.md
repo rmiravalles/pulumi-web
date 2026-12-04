@@ -18,6 +18,9 @@ assets from `assets/`. The generated output goes in `build/site/`; it should
 not be edited directly.
 
 The homepage also loads a resource inventory and provides the feedback form.
+After a visitor opts in, the browser sends page views and visible homepage
+sections to the existing Application Insights resource. Visitors can change
+their choice using the footer's analytics preferences.
 `inventory.js` reads `inventory.json` to display the stack snapshot, while
 `feedback.js` reads the feedback endpoint from that same file and submits
 comments to it.
@@ -72,8 +75,9 @@ module organizes the code, not the deployment.
 `inventory.py` reads the selected stack's exported state and writes a public
 snapshot with the project and stack names, resource-group region, generation
 time, Azure resource types and counts, and the feedback component's Azure
-children. It also publishes the feedback endpoint for the form. It does not
-publish resource names, IDs, secrets, or arbitrary configuration. The browser
+children. It also publishes the feedback endpoint and the public Application
+Insights connection string. It does not publish other resource names, IDs,
+secrets, or arbitrary configuration. The browser
 displays that generated snapshot; it is not a live query to Azure.
 
 ## Deployment workflow

@@ -47,6 +47,7 @@ pulumi.export(
     account.primary_endpoints.web.apply(lambda endpoint: urlparse(endpoint).hostname),
 )
 pulumi.export("feedbackFunctionAppName", feedback_service.function_app_name)
+pulumi.export("analyticsConnectionString", feedback_service.analytics_connection_string)
 pulumi.export("feedbackHostStorageAccountName", feedback_service.host_storage_account_name)
 pulumi.export("feedbackQueueEndpoint", feedback_service.queue_endpoint)
 pulumi.export("feedbackTableEndpoint", feedback_service.table_endpoint)

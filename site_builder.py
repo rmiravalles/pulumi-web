@@ -25,7 +25,14 @@ def layout(title: str, body: str, prefix: str = "") -> str:
 <body>
   <header class="header wrap"><a class="brand" href="{prefix}index.html"><span class="brand-mark">✳</span> THE PULUMI JOURNEY</a><nav aria-label="Main navigation"><a href="{prefix}index.html#concepts">Concepts</a><a href="{prefix}index.html#infrastructure">Infrastructure</a><a href="{prefix}index.html#about">About</a></nav></header>
   <main>{body}</main>
-  <footer class="footer wrap"><span>LEARNING IN PUBLIC, ONE STACK AT A TIME.</span><span>✳ BUILT &amp; MANAGED WITH PULUMI</span></footer>
+  <footer class="footer wrap"><span>LEARNING IN PUBLIC, ONE STACK AT A TIME.</span><button type="button" class="analytics-settings" id="analytics-settings">Analytics preferences</button><span>✳ BUILT &amp; MANAGED WITH PULUMI</span></footer>
+  <section class="analytics-consent" id="analytics-consent" aria-labelledby="analytics-heading" hidden>
+    <h2 id="analytics-heading">Site analytics</h2>
+    <p>With your permission, Azure Application Insights records page views and which homepage sections become visible, using temporary browser and session identifiers. Microsoft receives your network address when telemetry is sent. Your choice is saved in this browser; you can change it using Analytics preferences.</p>
+    <div><button type="button" class="button" id="analytics-accept">Allow analytics</button><button type="button" class="analytics-decline" id="analytics-decline">Decline</button></div>
+    <p id="analytics-status" role="status"></p>
+  </section>
+  <script src="{prefix}analytics.js" data-config-url="{prefix}inventory.json" defer></script>
 </body>
 </html>"""
 
@@ -63,7 +70,7 @@ def build_site(content: Path, output: Path) -> None:
     (output / "inventory.json").write_text(
         previous_inventory or json.dumps({"available": False, "resources": []}) + "\n", encoding="utf-8"
     )
-    for asset in ("style.css", "inventory.js", "feedback.js", "favicon.svg"):
+    for asset in ("style.css", "inventory.js", "feedback.js", "analytics.js", "favicon.svg"):
         shutil.copyfile(ROOT / "assets" / asset, output / asset)
 
     cards = "".join(
@@ -77,10 +84,10 @@ def build_site(content: Path, output: Path) -> None:
       <div class="hero-actions"><a class="button" href="#concepts">Explore the concepts <span aria-hidden="true">↗</span></a><a class="text-link" href="#infrastructure">See how it’s built ↓</a></div>
       <div class="hero-aside" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-center">✳</div><span class="aside-label">LEARN / BUILD / REPEAT</span></div></section>
     <section class="proof"><div class="wrap proof-inner"><span class="proof-icon">✳</span><p><strong>Not just about Pulumi. Built with it.</strong><br><span>This website and its Azure infrastructure are managed as code.</span></p><a href="#infrastructure">Take a look <span aria-hidden="true">↗</span></a></div></section>
-    <section class="section wrap" id="concepts"><div class="section-heading"><div><p class="eyebrow">01 / THE FIELD NOTES</p><h2>Start with the fundamentals.</h2></div><p>Clear ideas, practical foundations. More notes will follow as the journey continues.</p></div><div class="concept-grid">{cards}</div></section>
-    <section class="section infrastructure wrap" id="infrastructure"><div class="section-heading"><div><p class="eyebrow">02 / BEHIND THE SITE</p><h2>Infrastructure, in the open.</h2></div><p>A closer look at the Azure resources behind this site, as recorded in its Pulumi stack.</p></div>
-      <div class="inventory"><div class="inventory-heading"><span><span class="dot"></span> STACK INVENTORY</span><span>AZURE / MANAGED BY PULUMI</span></div><div id="resource-list" aria-live="polite">Loading the stack inventory…</div><p class="inventory-note">A published stack snapshot, not live Azure status. Resource names, IDs, secrets, and other configuration are not published.</p></div></section>
-    <section class="section about wrap" id="about"><div class="section-heading"><div><p class="eyebrow">03 / ABOUT THIS PROJECT</p><h2>Built to learn by doing.</h2></div><p>The Pulumi Journey is a hands-on learning project exploring infrastructure as code with Pulumi. It shares practical notes while the site itself is built and managed with Pulumi.</p></div>
+    <section class="section wrap" id="concepts" data-analytics-section="concepts"><div class="section-heading"><div><p class="eyebrow">01 / THE FIELD NOTES</p><h2>Start with the fundamentals.</h2></div><p>Clear ideas, practical foundations. More notes will follow as the journey continues.</p></div><div class="concept-grid">{cards}</div></section>
+    <section class="section infrastructure wrap" id="infrastructure" data-analytics-section="infrastructure"><div class="section-heading"><div><p class="eyebrow">02 / BEHIND THE SITE</p><h2>Infrastructure, in the open.</h2></div><p>A closer look at the Azure resources behind this site, as recorded in its Pulumi stack.</p></div>
+      <div class="inventory"><div class="inventory-heading"><span><span class="dot"></span> STACK INVENTORY</span><span>AZURE / MANAGED BY PULUMI</span></div><div id="resource-list" aria-live="polite">Loading the stack inventory…</div><p class="inventory-note">A published stack snapshot, not live Azure status. The feedback endpoint and public analytics connection string are published; other resource names, IDs, and secrets are not.</p></div></section>
+    <section class="section about wrap" id="about" data-analytics-section="about"><div class="section-heading"><div><p class="eyebrow">03 / ABOUT THIS PROJECT</p><h2>Built to learn by doing.</h2></div><p>The Pulumi Journey is a hands-on learning project exploring infrastructure as code with Pulumi. It shares practical notes while the site itself is built and managed with Pulumi.</p></div>
       <div class="about-grid"><article class="about-card"><h3>What’s inside</h3><p>Field notes on Pulumi's concepts and principles, from basic to more advanced, plus a summary of the Azure resource types managed by this site’s Pulumi stack.</p></article>
         <article class="about-card"><h3>How it’s structured</h3><p>Markdown pages in <code>content/</code> are turned into static HTML by <code>site_builder.py</code>. Styles and inventory display live in <code>assets/</code>; <code>__main__.py</code> defines the Azure infrastructure and <code>deploy.py</code> publishes it.</p></article></div>
       <section class="feedback-section" aria-labelledby="feedback-heading"><div><p class="eyebrow">04 / COMMENTS</p><h3 id="feedback-heading">Leave a comment.</h3></div><form id="feedback-form"><div class="feedback-field"><label for="feedback-message">Comment</label><textarea id="feedback-message" name="message" rows="5" maxlength="4000" required placeholder="Share a thought or question..."></textarea></div><div class="feedback-field"><label for="feedback-email">Email <span>(optional)</span></label><input id="feedback-email" name="email" type="email" maxlength="254" placeholder="you@example.com"></div><button class="button feedback-submit" type="submit">Submit comment <span aria-hidden="true">↗</span></button><p id="feedback-status" role="status" aria-live="polite"></p></form></section>

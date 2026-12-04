@@ -58,6 +58,7 @@ class InventoryTests(unittest.TestCase):
         responses = [
             subprocess.CompletedProcess([], 0, stdout=json.dumps(state)),
             subprocess.CompletedProcess([], 0, stdout="example-app\n"),
+            subprocess.CompletedProcess([], 0, stdout="InstrumentationKey=00000000-0000-0000-0000-000000000000\n"),
         ]
         with tempfile.TemporaryDirectory() as temp, patch("inventory.subprocess.run", side_effect=responses):
             output = Path(temp) / "inventory.json"
@@ -74,8 +75,24 @@ class InventoryTests(unittest.TestCase):
             "resources": [{"type": "azure-native:storage:StorageAccount", "count": 1}],
         }])
         self.assertEqual(data["feedbackEndpoint"], "https://example-app.azurewebsites.net/api/feedback")
+        self.assertEqual(data["analyticsConnectionString"], "InstrumentationKey=00000000-0000-0000-0000-000000000000")
         self.assertNotIn("private-", json.dumps(data))
         self.assertNotIn("private-value", json.dumps(data))
+
+    def test_rejects_missing_analytics_connection_string(self):
+        root = "urn:pulumi:dev::example::pulumi:pulumi:Stack::example-dev"
+        state = {"deployment": {"resources": [
+            {"urn": root, "type": "pulumi:pulumi:Stack"},
+            {"type": "azure-native:resources:ResourceGroup", "outputs": {"location": "westeurope"}},
+        ]}}
+        responses = [
+            subprocess.CompletedProcess([], 0, stdout=json.dumps(state)),
+            subprocess.CompletedProcess([], 0, stdout="example-app\n"),
+            subprocess.CompletedProcess([], 0, stdout=""),
+        ]
+        with tempfile.TemporaryDirectory() as temp, patch("inventory.subprocess.run", side_effect=responses):
+            with self.assertRaisesRegex(ValueError, "connection string"):
+                write_inventory(Path(temp) / "inventory.json")
 
     def test_rejects_missing_snapshot_metadata(self):
         state = {"deployment": {"resources": []}}

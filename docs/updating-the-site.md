@@ -235,8 +235,9 @@ The inventory is a snapshot of Azure Native and Azure Classic custom resources
 in the selected Pulumi stack's state, including managed website blobs. It
 includes the project and stack names, resource-group region, generation time,
 resource types and counts, and the feedback component's Azure children. The
-feedback endpoint is also published for the form. It does not publish resource
-names, IDs, secrets, or arbitrary configuration, and it is not a live Azure
+feedback endpoint and public Application Insights connection string are also
+published for the form and opt-in browser analytics. It does not publish other
+resource names, IDs, secrets, or arbitrary configuration, and it is not a live Azure
 query. The generation time is from between the two updates, not the time of
 the second update. Changes made outside Pulumi are not reflected until the
 stack state and inventory are updated. The build preserves an existing local

@@ -94,6 +94,7 @@ class FeedbackService(pulumi.ComponentResource):
         )
 
         self.function_app_name = function_app.name
+        self.analytics_connection_string = pulumi.Output.unsecret(application_insights.connection_string)
         self.host_storage_account_name = function_storage.name
         self.queue_endpoint = pulumi.Output.concat(
             "https://", function_storage.name, ".queue.core.windows.net"
@@ -101,15 +102,16 @@ class FeedbackService(pulumi.ComponentResource):
         self.table_endpoint = feedback_storage.primary_endpoints.table
         self.register_outputs({
             "functionAppName": self.function_app_name,
+            "analyticsConnectionString": self.analytics_connection_string,
             "hostStorageAccountName": self.host_storage_account_name,
             "queueEndpoint": self.queue_endpoint,
             "tableEndpoint": self.table_endpoint,
         })
 ```
 
-The excerpt is abbreviated; the component registers four outputs in total:
-`functionAppName`, `hostStorageAccountName`, `queueEndpoint`, and
-`tableEndpoint`. The main program exports these values for use outside the
+The excerpt is abbreviated; the component registers five outputs in total:
+`functionAppName`, `analyticsConnectionString`, `hostStorageAccountName`,
+`queueEndpoint`, and `tableEndpoint`. The main program exports these values for use outside the
 component. This keeps the interface focused while the detailed resource
 configuration stays inside `FeedbackService`.
 

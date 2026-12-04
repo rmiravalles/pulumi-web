@@ -96,10 +96,20 @@ def write_inventory(path: Path) -> None:
         text=True,
     )
     app_name = app_name_result.stdout.strip()
+    analytics_result = subprocess.run(
+        ["pulumi", "stack", "output", "analyticsConnectionString"],
+        check=True,
+        stdout=subprocess.PIPE,
+        text=True,
+    )
+    analytics_connection_string = analytics_result.stdout.strip()
+    if not analytics_connection_string:
+        raise ValueError("The stack did not return an analytics connection string")
     inventory = {
         "available": True,
         **snapshot,
         "feedbackEndpoint": f"https://{app_name}.azurewebsites.net/api/feedback" if app_name else None,
+        "analyticsConnectionString": analytics_connection_string,
     }
     path.write_text(json.dumps(inventory, indent=2) + "\n", encoding="utf-8")
 
