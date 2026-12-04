@@ -33,6 +33,7 @@ def layout(title: str, body: str, prefix: str = "") -> str:
 def build_site(content: Path, output: Path) -> None:
     entries = []
     page_order = {
+        "what-is-infrastructure-as-code": -1,
         "what-is-pulumi": 0,
         "pulumi-vs-terraform": 1,
         "projects": 2,

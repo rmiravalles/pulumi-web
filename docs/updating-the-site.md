@@ -118,8 +118,9 @@ After building, the entry is available at
 `concepts/outputs-and-inputs.html`. A homepage card is generated
 automatically; there is no separate index to edit.
 
-The homepage lists `what-is-pulumi` and `pulumi-vs-terraform` first, followed
-by `projects`, `programs`, and `stacks`. Other entries follow alphabetically by
+The homepage lists `what-is-infrastructure-as-code` first, followed by
+`what-is-pulumi`, `pulumi-vs-terraform`, `projects`, `programs`, `stacks`,
+and then `component-resources` and any other entries alphabetically by
 filename. The filename therefore also affects the order of new entries.
 
 ### Useful Markdown

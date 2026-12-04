@@ -66,9 +66,10 @@ For a detailed walkthrough, see [Updating the site](docs/updating-the-site.md).
 
 Add a lowercase, hyphenated Markdown file to `content/`. Start it with a
 level-one heading (`# My concept`); the file name becomes the page URL and the
-heading becomes the homepage card title. “What Is Pulumi” and “Pulumi vs
-Terraform” appear first, followed by projects, programs, and stacks. Additional
-entries follow alphabetically. Edit `assets/style.css` to change the design.
+heading becomes the homepage card title. “What Is Infrastructure As Code?”
+appears first, followed by “What Is Pulumi”, “Pulumi vs Terraform”, projects,
+programs, and stacks. Component resources and any additional entries follow
+alphabetically. Edit `assets/style.css` to change the design.
 
 For a local preview:
 

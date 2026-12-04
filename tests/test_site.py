@@ -36,12 +36,17 @@ class SiteBuildTests(unittest.TestCase):
                 "projects",
                 "pulumi-vs-terraform",
                 "what-is-pulumi",
+                "what-is-infrastructure-as-code",
                 "component-resources",
             ):
                 (content / f"{name}.md").write_text(f"# {name.title()}\n", encoding="utf-8")
             output = root / "site"
             build_site(content, output)
             home = (output / "index.html").read_text(encoding="utf-8")
+            self.assertLess(
+                home.index('href="concepts/what-is-infrastructure-as-code.html"'),
+                home.index('href="concepts/what-is-pulumi.html"'),
+            )
             self.assertLess(
                 home.index('href="concepts/what-is-pulumi.html"'),
                 home.index('href="concepts/pulumi-vs-terraform.html"'),
@@ -56,10 +61,23 @@ class SiteBuildTests(unittest.TestCase):
                 home.index('href="concepts/stacks.html"'),
                 home.index('href="concepts/component-resources.html"'),
             )
-            self.assertIn(
-                'href="concepts/component-resources.html"><span class="card-number">06 / CONCEPT</span>',
-                home,
-            )
+            for number, name in enumerate(
+                (
+                    "what-is-infrastructure-as-code",
+                    "what-is-pulumi",
+                    "pulumi-vs-terraform",
+                    "projects",
+                    "programs",
+                    "stacks",
+                    "component-resources",
+                ),
+                1,
+            ):
+                with self.subTest(concept=name):
+                    self.assertIn(
+                        f'href="concepts/{name}.html"><span class="card-number">{number:02d} / CONCEPT</span>',
+                        home,
+                    )
 
     def test_rebuild_keeps_published_inventory(self):
         with tempfile.TemporaryDirectory() as temp:
