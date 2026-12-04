@@ -113,7 +113,7 @@ class FeedbackService(pulumi.ComponentResource):
             https_only=True,
             identity=azure_native.web.ManagedServiceIdentityArgs(type="SystemAssigned"),
             function_app_config=azure_native.web.FunctionAppConfigArgs(
-                runtime=azure_native.web.FunctionsRuntimeArgs(name="python", version="3.13"),
+                runtime=azure_native.web.FunctionsRuntimeArgs(name="python", version="3.14"),
                 scale_and_concurrency=azure_native.web.FunctionsScaleAndConcurrencyArgs(
                     maximum_instance_count=5,
                     instance_memory_mb=2048,
