@@ -1,4 +1,4 @@
-# What Is Pulumi
+# What Is Pulumi?
 
 Pulumi is an infrastructure as code (IaC) platform for building, deploying,
 and managing cloud infrastructure. Instead of describing infrastructure in a
