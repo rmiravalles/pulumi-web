@@ -48,7 +48,6 @@ pulumi config get mysecret --secret
 Here is an example of how you might access stack configuration values in your Pulumi program:
 
 ```python
-
 import pulumi
 import pulumi_azure_native as azure
 
@@ -69,7 +68,6 @@ vmPassword = config.require_secret("vmPassword")
 # The get method won't return an error if the key is missing
 # We can pair it with the "or" operator to supply a fall back value
 region = config.get("region") or "EastUS"
-
 ```
 
 ## Project-wide configuration
