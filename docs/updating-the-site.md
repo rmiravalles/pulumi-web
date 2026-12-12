@@ -10,7 +10,8 @@ manages the Azure resources and the published website files.
 
 | Location | Purpose |
 | --- | --- |
-| `content/` | Markdown source for concept pages |
+| `content/fundamentals/` | Markdown source for fundamentals pages |
+| `content/deeper-dive/` | Markdown source for deeper-dive pages |
 | `assets/style.css` | Colors, typography, spacing, and responsive styles |
 | `assets/favicon.svg` | Browser tab icon |
 | `assets/inventory.js` | Displays the published resource inventory |
@@ -28,7 +29,7 @@ rather than running `pulumi stack init` again.
 
 ## A typical update
 
-1. Edit a Markdown file in `content/`, or add a new one.
+1. Edit a Markdown file in `content/fundamentals/` or `content/deeper-dive/`, or add a new one to the appropriate section.
 2. Build the site and preview it locally:
 
    ```bash
@@ -66,7 +67,7 @@ part of the website, such as the README, do not require a deployment.
 
 ## Editing an existing page
 
-Open the relevant file in `content/`:
+Open the relevant file in `content/fundamentals/` or `content/deeper-dive/`:
 
 - `projects.md` for projects
 - `programs.md` for programs
@@ -79,16 +80,17 @@ page.
 
 The filename controls the page URL, not the heading. For example, changing the
 heading in `projects.md` changes the title, but the page remains at
-`concepts/projects.html`. Changing the filename changes the URL.
+`fundamentals/projects.html`. Changing the filename changes the URL.
 
 ## Adding a new entry
 
-Create a Markdown file directly inside `content/`. Use lowercase letters,
+Create a Markdown file directly inside the appropriate section folder:
+`content/fundamentals/` or `content/deeper-dive/`. Use lowercase letters,
 digits, and single hyphens between words. Do not use spaces, underscores,
 uppercase letters, or nested folders. For example:
 
 ```text
-content/outputs-and-inputs.md
+content/deeper-dive/outputs-and-inputs.md
 ```
 
 Give it a nonempty first-line heading, followed by the entry. For example:
@@ -115,13 +117,14 @@ Read more in the [Pulumi documentation](https://www.pulumi.com/docs/).
 ````
 
 After building, the entry is available at
-`concepts/outputs-and-inputs.html`. A homepage card is generated
+`deeper-dive/outputs-and-inputs.html`. A homepage card is generated
 automatically; there is no separate index to edit.
 
-The homepage lists `what-is-infrastructure-as-code` first, followed by
-`what-is-pulumi`, `pulumi-vs-terraform`, `projects`, `programs`, `stacks`,
-and then `component-resources` and any other entries alphabetically by
-filename. The filename therefore also affects the order of new entries.
+The Fundamentals section lists `what-is-infrastructure-as-code` first,
+followed by `what-is-pulumi`, `pulumi-vs-terraform`, `projects`, `programs`,
+`stacks`, and then `component-resources` and any additional fundamentals
+entries alphabetically by filename. Deeper-dive entries are listed
+alphabetically by filename.
 
 ### Useful Markdown
 
@@ -143,9 +146,10 @@ A paragraph with **bold** and *italic* text, and `inline code`.
 
 Use triple backticks around a code block, optionally followed by the language
 name, as in the example above. Fenced code blocks and tables are supported.
-Concept pages are all generated in the same `concepts/` folder, so links from
-one concept to another can use the other page's filename, for example
-`[Projects](projects.html)`.
+Fundamentals pages are generated in `fundamentals/` and Deeper-dive pages in
+`deeper-dive/`. Links within the same section can use the target filename,
+for example `[Projects](projects.html)`. Links to another section need a
+relative path, for example `[Stack configuration](../deeper-dive/stack-configuration.html)`.
 
 The builder copies the stylesheet, scripts, and favicon explicitly; adding
 another image to `content/` or `assets/` does not automatically publish it.
@@ -266,7 +270,7 @@ alone does not regenerate the resource inventory.
 | --- | --- |
 | Build reports a missing heading | The first line of every entry must be `# ` followed by a nonempty title. |
 | Build rejects a filename | Use lowercase letters or digits separated by single hyphens, with a `.md` extension. |
-| A new page does not appear locally | Save it directly in `content/`, rebuild, and reload the browser. |
+| A new page does not appear locally | Save it in `content/fundamentals/` or `content/deeper-dive/`, rebuild, and reload the browser. |
 | The build refuses to overwrite a directory | `build/site/` is reserved for generated output. Check its contents before removing or moving anything; do not discard files you need. |
 | A link to another entry fails | Check the target filename and use its generated `.html` URL, such as `projects.html`. |
 | The site looks unchanged after publishing | Check that both updates succeeded, that the selected stack is correct, and that you opened its `originURL`; then reload. |

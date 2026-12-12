@@ -11,14 +11,21 @@ class SiteBuildTests(unittest.TestCase):
             root = Path(temp)
             content = root / "content"
             content.mkdir()
-            (content / "projects.md").write_text("# Projects\n", encoding="utf-8")
+            fundamentals = content / "fundamentals"
+            fundamentals.mkdir()
+            deeper_dive = content / "deeper-dive"
+            deeper_dive.mkdir()
+            (fundamentals / "projects.md").write_text("# Projects\n", encoding="utf-8")
+            (deeper_dive / "stack-configuration.md").write_text("# Stack Configuration\n", encoding="utf-8")
             output = root / "site"
             build_site(content, output)
 
             for name, href in (
                 ("index.html", "favicon.svg"),
                 ("error.html", "favicon.svg"),
+                ("fundamentals/projects.html", "../favicon.svg"),
                 ("concepts/projects.html", "../favicon.svg"),
+                ("deeper-dive/stack-configuration.html", "../favicon.svg"),
             ):
                 with self.subTest(page=name):
                     page = (output / name).read_text(encoding="utf-8")
@@ -30,6 +37,10 @@ class SiteBuildTests(unittest.TestCase):
             root = Path(temp)
             content = root / "content"
             content.mkdir()
+            fundamentals = content / "fundamentals"
+            fundamentals.mkdir()
+            deeper_dive = content / "deeper-dive"
+            deeper_dive.mkdir()
             for name in (
                 "stacks",
                 "programs",
@@ -39,27 +50,28 @@ class SiteBuildTests(unittest.TestCase):
                 "what-is-infrastructure-as-code",
                 "component-resources",
             ):
-                (content / f"{name}.md").write_text(f"# {name.title()}\n", encoding="utf-8")
+                (fundamentals / f"{name}.md").write_text(f"# {name.title()}\n", encoding="utf-8")
+            (deeper_dive / "stack-configuration.md").write_text("# Stack Configuration\n", encoding="utf-8")
             output = root / "site"
             build_site(content, output)
             home = (output / "index.html").read_text(encoding="utf-8")
             self.assertLess(
-                home.index('href="concepts/what-is-infrastructure-as-code.html"'),
-                home.index('href="concepts/what-is-pulumi.html"'),
+                home.index('href="fundamentals/what-is-infrastructure-as-code.html"'),
+                home.index('href="fundamentals/what-is-pulumi.html"'),
             )
             self.assertLess(
-                home.index('href="concepts/what-is-pulumi.html"'),
-                home.index('href="concepts/pulumi-vs-terraform.html"'),
+                home.index('href="fundamentals/what-is-pulumi.html"'),
+                home.index('href="fundamentals/pulumi-vs-terraform.html"'),
             )
             self.assertLess(
-                home.index('href="concepts/pulumi-vs-terraform.html"'),
-                home.index('href="concepts/projects.html"'),
+                home.index('href="fundamentals/pulumi-vs-terraform.html"'),
+                home.index('href="fundamentals/projects.html"'),
             )
-            self.assertLess(home.index('href="concepts/projects.html"'), home.index('href="concepts/programs.html"'))
-            self.assertLess(home.index('href="concepts/programs.html"'), home.index('href="concepts/stacks.html"'))
+            self.assertLess(home.index('href="fundamentals/projects.html"'), home.index('href="fundamentals/programs.html"'))
+            self.assertLess(home.index('href="fundamentals/programs.html"'), home.index('href="fundamentals/stacks.html"'))
             self.assertLess(
-                home.index('href="concepts/stacks.html"'),
-                home.index('href="concepts/component-resources.html"'),
+                home.index('href="fundamentals/stacks.html"'),
+                home.index('href="fundamentals/component-resources.html"'),
             )
             for number, name in enumerate(
                 (
@@ -75,9 +87,11 @@ class SiteBuildTests(unittest.TestCase):
             ):
                 with self.subTest(concept=name):
                     self.assertIn(
-                        f'href="concepts/{name}.html"><span class="card-number">{number:02d} / CONCEPT</span>',
+                        f'href="fundamentals/{name}.html"><span class="card-number">{number:02d} / FUNDAMENTALS</span>',
                         home,
                     )
+            self.assertIn('href="deeper-dive/stack-configuration.html"', home)
+            self.assertIn("DEEPER EXPLORATIONS / ARTICLE", (output / "deeper-dive" / "stack-configuration.html").read_text(encoding="utf-8"))
 
     def test_rebuild_keeps_published_inventory(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -101,10 +115,10 @@ class SiteBuildTests(unittest.TestCase):
             )
             output = root / "site"
             build_site(content, output)
-            page = (output / "concepts" / "projects.html").read_text(encoding="utf-8")
+            page = (output / "fundamentals" / "projects.html").read_text(encoding="utf-8")
             home = (output / "index.html").read_text(encoding="utf-8")
             self.assertIn("<strong>project</strong>", page)
-            self.assertIn('href="concepts/projects.html"', home)
+            self.assertIn('href="fundamentals/projects.html"', home)
 
     def test_analytics_controls_and_script_are_available_on_each_page(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -115,7 +129,7 @@ class SiteBuildTests(unittest.TestCase):
             output = root / "site"
             build_site(content, output)
 
-            for name, prefix in (("index.html", ""), ("concepts/projects.html", "../")):
+            for name, prefix in (("index.html", ""), ("fundamentals/projects.html", "../")):
                 page = (output / name).read_text(encoding="utf-8")
                 with self.subTest(page=name):
                     self.assertIn('id="analytics-consent"', page)
@@ -124,7 +138,7 @@ class SiteBuildTests(unittest.TestCase):
                     self.assertIn(f'data-config-url="{prefix}inventory.json"', page)
             self.assertTrue((output / "analytics.js").is_file())
             home = (output / "index.html").read_text(encoding="utf-8")
-            for section in ("concepts", "infrastructure", "about"):
+            for section in ("fundamentals", "deeper-dive", "infrastructure", "about"):
                 self.assertIn(f'data-analytics-section="{section}"', home)
 
     def test_homepage_includes_about_section_and_contact_links(self):
@@ -166,6 +180,7 @@ class SiteBuildTests(unittest.TestCase):
             build_site(content, output)
             entry.unlink()
             build_site(content, output)
+            self.assertFalse((output / "fundamentals" / "stacks.html").exists())
             self.assertFalse((output / "concepts" / "stacks.html").exists())
 
     def test_entry_without_title_is_rejected(self):

@@ -12,8 +12,9 @@ code.
 
 ### Static site
 
-Markdown pages live in `content/`. `site_builder.py` converts them into a
-homepage and individual concept pages, then copies the supported browser
+Markdown pages live in `content/fundamentals/` and `content/deeper-dive/`.
+`site_builder.py` converts them into homepage sections and individual pages,
+then copies the supported browser
 assets from `assets/`. The generated output goes in `build/site/`; it should
 not be edited directly.
 

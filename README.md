@@ -66,7 +66,8 @@ stack state and inventory are updated.
 
 For a detailed walkthrough, see [Updating the site](docs/updating-the-site.md).
 
-Add a lowercase, hyphenated Markdown file to `content/`. Start it with a
+Place a lowercase, hyphenated Markdown file in `content/fundamentals/` or
+`content/deeper-dive/`. Start it with a
 level-one heading (`# My concept`); the file name becomes the page URL and the
 heading becomes the homepage card title. “What Is Infrastructure As Code?”
 appears first, followed by “What Is Pulumi”, “Pulumi vs Terraform”, projects,

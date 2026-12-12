@@ -58,6 +58,6 @@ pulumi stack rm dev
 When you run the `pulumi up` command, Pulumi will compare the desired state defined by your program and the configuration of the selected stack with the current state (the state file)recorded in the stack. It will then create, update, or delete resources as necessary to reconcile the differences.
 
 
-Return to [projects](projects.html) and [programs](programs.html) to see how the pieces fit together.
+Return to [projects](projects.html) and [programs](programs.html) to see how the pieces fit together. For more information on managing stack-specific settings and secrets, refer to the [Pulumi stack configuration documentation](../deeper-dive/stack-configuration.html).
 
 [Pulumi stacks documentation](https://www.pulumi.com/docs/iac/concepts/stacks/)
