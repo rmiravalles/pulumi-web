@@ -97,4 +97,6 @@ Stack-specific configuration overrides project-wide configuration for a particul
 
 Pulumi ESC (Environments, Secrets, and Configurations) allows you to manage configuration and secrets across different environments in a secure and consistent manner. It provides a centralized way to handle environment-specific settings and sensitive information, ensuring that your infrastructure code remains portable and secure.
 
+Pulumi ESC allows you to pull configuration and secret values from a variety of external sources, such as Azure Key Vault, AWS Secrets Manager, and HashiCorp Vault.
+
 
